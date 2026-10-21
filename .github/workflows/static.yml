@@ -54,6 +54,8 @@ jobs:
           for f in po/*.po; do
             msgfmt --check "$f" -o /dev/null
           done
+      - name: Validate markup in translations
+        run: python3 utils/check_po_markup.py
 
   annotation-compat:
     name: Annotation Compatibility

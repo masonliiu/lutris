@@ -82,6 +82,7 @@ annotation-compat:
 
 po-check:
 	@for f in po/*.po; do msgfmt --check "$$f" -o /dev/null; done
+	python3 utils/check_po_markup.py
 
 mypy:
 	mypy . --python-version 3.10 --install-types --non-interactive 2>&1 | mypy-baseline filter
